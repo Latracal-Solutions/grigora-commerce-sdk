@@ -109,11 +109,11 @@ export class OrdersClient implements OrdersAPI {
     return order;
   }
 
-  async downloadUrl(input: { orderId: string; token: string }): Promise<string> {
+  async downloadUrl(input: { orderId: string; token: string; fileIndex?: number }): Promise<string> {
     const output = await this.client.get<Raw>("/delivery/download", {
       context: "order",
       retry: false,
-      query: { project_id: this.projectId, order_id: input.orderId, token: input.token, format: "json" },
+      query: { project_id: this.projectId, order_id: input.orderId, token: input.token, file: input.fileIndex, format: "json" },
     });
     const url = clean(output.download_url, 4000);
     if (!url) throw new GrigoraError("Download link unavailable.", { code: "unauthorized" });

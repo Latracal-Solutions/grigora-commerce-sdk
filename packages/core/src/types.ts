@@ -528,8 +528,8 @@ export interface OrderLookupInput {
 
 export interface OrdersAPI {
   lookup(input: OrderLookupInput): Promise<Order>;
-  /** Signed, short-lived download link for a digital order. `token` is the download token from the delivery email. */
-  downloadUrl(input: { orderId: string; token: string }): Promise<string>;
+  /** A signed download URL, or the file picker for a multi-file order. Pass the zero-based fileIndex from the email link to select a file. */
+  downloadUrl(input: { orderId: string; token: string; fileIndex?: number }): Promise<string>;
   invoiceUrl(input: { invoiceId: string; token?: string; format?: "html" | "json" | "pdf" }): string;
 }
 

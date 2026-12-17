@@ -115,7 +115,7 @@ Hosted flow: `commerce.navigate(session.checkoutUrl)` (or `commerce.providers.ge
 
 ```ts
 orders.lookup({ orderId, lookupToken | email }): Promise<Order>   // paymentState: paid | pending | failed | unknown
-orders.downloadUrl({ orderId, token }): Promise<string>          // token from the delivery email
+orders.downloadUrl({ orderId, token, fileIndex? }): Promise<string> // omit the zero-based file index to open the picker for multi-file orders
 orders.invoiceUrl({ invoiceId, token?, format?: "html" | "json" | "pdf" }): string
 discounts.validate({ code, productId | slug }): Promise<DiscountResult>   // product-level; use cart.setDiscount for carts
 availability.check([{ productId, variantId? }]): Promise<AvailabilityResult[]>

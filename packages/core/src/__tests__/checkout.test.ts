@@ -425,6 +425,11 @@ describe("orders, discounts, availability", () => {
     const { commerce, calls } = makeCommerce((req) => (req.path === "/delivery/download" ? { body: { download_url: "https://s3/file?sig=1" } } : undefined));
     expect(await commerce.orders.downloadUrl({ orderId: "ord_1", token: "dl" })).toBe("https://s3/file?sig=1");
     expect(calls[0].url.searchParams.get("format")).toBe("json");
+    expect(calls[0].url.searchParams.has("file")).toBe(false);
+    for (const fileIndex of [0, 1]) {
+      await commerce.orders.downloadUrl({ orderId: "ord_1", token: "dl", fileIndex });
+      expect(calls[1 + fileIndex].url.searchParams.get("file")).toBe(String(fileIndex));
+    }
   });
 });
 
