@@ -9,6 +9,7 @@ The store settings (`GET /storefront/:project/settings`) carry a server-computed
 | Stripe with publishable key + webhook | `embedded` (Payment Element) |
 | Stripe with `checkout_mode: stripe_hosted` or Stripe Tax | `hosted` (Stripe Checkout page) |
 | Razorpay with key id + secret + webhook | `embedded` (overlay) |
+| Cashfree or PayU India, INR and confirmed webhook | `hosted` (redirect) |
 | Square, location ID + access token + verified webhook | `hosted` (redirect to Square) |
 | PayPal, credentials + webhook | `hosted` (redirect to PayPal) |
 | Paystack, secret key + public key + confirmed webhook | `embedded` (Paystack popup) |
@@ -19,6 +20,10 @@ The store settings (`GET /storefront/:project/settings`) carry a server-computed
 The SDK then applies the integrator's preference (`payment: "auto" | "embedded" | "hosted"`) and checks that an adapter for the provider is registered. The CDN bundle and `@grigora/commerce` ship Stripe, Razorpay, Paddle and Paystack adapters; a headless `@grigora/commerce-core` install without adapters always uses hosted.
 
 If an embedded adapter's script fails to load (blocked by an extension, CSP, network), `<g-checkout>` cancels the pending order and restarts as hosted. Nothing is lost: the pending order held stock for a moment and was released.
+
+## Cashfree and PayU India
+
+Choose the gateway under Settings → Payments. Use INR prices. Cashfree needs an Indian mobile number. PayU India needs a name, email and billing address. When information is missing, Grigora asks for it before opening hosted checkout. Follow the returned URL unchanged and wait for the server to confirm the order. Keep merchant credentials on the server.
 
 ## Square
 

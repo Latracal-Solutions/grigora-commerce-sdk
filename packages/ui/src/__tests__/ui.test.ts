@@ -371,13 +371,13 @@ function fill(root: Element, scope: "billing" | "shipping", values: Record<strin
 }
 
 describe("checkout", () => {
-  it("redirects to Square without an embedded adapter or client credentials", async () => {
-    const checkoutUrl = "https://square.link/u/example";
-    const store = { ...STORE, checkout: { provider: "square", mode: "hosted", embedded_supported: false, hosted_supported: true } };
+  it.each([["cashfree", "Cashfree"], ["payu", "PayU India"], ["square", "Square"]])("redirects to %s without an embedded adapter or client credentials", async (provider, label) => {
+    const checkoutUrl = "https://checkout.example/" + provider;
+    const store = { ...STORE, checkout: { provider, mode: "hosted", embedded_supported: false, hosted_supported: true } };
     setup(api({
       "/storefront/p1/settings": () => ({ body: { store } }),
       "/checkout/session": () => ({ body: {
-        checkout: { provider: "square", mode: "hosted", checkout_url: checkoutUrl, checkout_id: "square-order", order_id: "ord_s" },
+        checkout: { provider, mode: "hosted", checkout_url: checkoutUrl, checkout_id: "square-order", order_id: "ord_s" },
         order_id: "ord_s", total_amount: 500, currency: "USD",
       } }),
     }));
@@ -388,7 +388,7 @@ describe("checkout", () => {
     fill(checkout, "billing", BILLING);
     await settle(30);
     const button = checkout.querySelector<HTMLButtonElement>("[data-pay]")!;
-    expect(button.textContent).toContain("Continue to Square");
+    expect(button.textContent).toContain("Continue to " + label);
     button.click();
     await settle(10);
     expect(navigate).toHaveBeenCalledWith(checkoutUrl);

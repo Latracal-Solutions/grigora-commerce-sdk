@@ -5,6 +5,7 @@ All notable changes to this project are documented here. The format follows [Kee
 ## [Unreleased]
 
 ### Added
+- Hosted checkout and payment labels for Cashfree and PayU India in INR.
 - Square payments use the built-in hosted redirect in the SDK and CDN bundle. Checkout displays “Continue to Square”.
 - `@grigora/commerce-adapter-paystack`: opens the Paystack popup for the transaction the API initializes and posts its reference to `/checkout/embedded/confirm`, where the API verifies it with Paystack. Stores without a Paystack public key use the hosted redirect. `StoreCheckout.paystackPublicKey` and the `paystack` provider label. Included in `@grigora/commerce` and the CDN bundle.
 - Manual R2 CDN deployment workflow with dry runs, tested build artifacts, content-addressed revisions, public hash verification, and independently promoted `v1` URLs. CDN delivery is separate from npm releases and no longer requires copying bundles into the API.

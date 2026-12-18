@@ -75,6 +75,10 @@ export function providerLabel(provider: ProviderId): string {
       return "PayPal";
     case "paddle":
       return "Paddle";
+    case "cashfree":
+      return "Cashfree";
+    case "payu":
+      return "PayU India";
     case "square":
       return "Square";
     case "paystack":
