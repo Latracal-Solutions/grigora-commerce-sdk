@@ -42,7 +42,7 @@ export class ProviderRegistryImpl implements ProviderRegistry {
 
 /**
  * The always-available fallback: send the shopper to the provider-hosted
- * checkout page the API created. Used for PayPal and Paddle (redirect-only on
+ * checkout page the API created. Used for Square, PayPal and Paddle (redirect-only on
  * the Grigora API), for merchants who prefer Stripe's hosted page, and whenever
  * an embedded adapter is missing or its script fails to load.
  */
@@ -75,6 +75,8 @@ export function providerLabel(provider: ProviderId): string {
       return "PayPal";
     case "paddle":
       return "Paddle";
+    case "square":
+      return "Square";
     case "paystack":
       return "Paystack";
     case "manual":

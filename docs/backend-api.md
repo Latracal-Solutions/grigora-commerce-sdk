@@ -18,6 +18,8 @@ Public, cached 60 s. Only active products and published collections; only publis
 
 `store`: `project_id, store_name, currency, support_email, storefront_base_url, storefront_origins[], checkout{provider, mode: embedded|hosted|unavailable, embedded_supported, hosted_supported, test_mode, code, message, stripe_publishable_key?, razorpay_key_id?}, shipping{configured, allowed_countries[]}, tax{mode, prices_include_tax}, appearance{theme_preset, accent_color, background_color, text_color, button_style}, newsletter_optin`.
 
+Square stores return `provider: "square"`, `mode: "hosted"` and no browser credentials. The session’s `checkout_id` is the Square order ID. Keep the Grigora `order_id` and `lookup_token` for order status.
+
 ## Cart and checkout (write)
 
 | Route | Body | Returns |

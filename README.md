@@ -27,7 +27,7 @@ That is a working store with checkout.
 | [`@grigora/commerce-react`](packages/react) | Provider, hooks (`useCart`, `useProduct`…), components | ≈ 2.5 kB |
 | [`@grigora/commerce-vue`](packages/vue) | Plugin and composables | ≈ 1 kB |
 
-PayPal is supported through the hosted redirect built into the core. Paddle is hosted-only on the Grigora API, and the Paddle adapter opens Paddle.js for that transaction on your page, as an overlay or inline. Paddle-hosted checkout goes through the order page. Budgets are enforced in CI with size-limit.
+Square and PayPal are supported through the hosted redirect built into the core. Paddle is hosted-only on the Grigora API, and the Paddle adapter opens Paddle.js for that transaction on your page, as an overlay or inline. Paddle-hosted checkout goes through the order page. Budgets are enforced in CI with size-limit.
 
 ## Layers
 
@@ -75,7 +75,7 @@ const session = await commerce.checkout.start({ billingAddress });   // hosted o
 
 - **Cart drawer** with live server totals, quantity steppers, stock badges, discount codes, empty and error states; `role="dialog"`, focus trap, Escape, inert background, reduced-motion aware.
 - **Buy box** for product pages: price and compare-at, option chips with sold-out values marked, quantity, Add to cart / Buy now, pay-what-you-want.
-- **Checkout**: contact, billing and shipping addresses validated with the API's own rules, shipping methods, discount, tax, then payment through the store's gateway: Stripe Payment Element, Razorpay or Paystack in-page, hosted redirect for Stripe Checkout / PayPal / Paddle, and instant completion for free orders. Edits after a payment is prepared cancel the pending order automatically. Falls back to hosted if an embedded script is blocked.
+- **Checkout**: contact, billing and shipping addresses validated with the API's own rules, shipping methods, discount, tax, then payment through the store's gateway: Stripe Payment Element, Razorpay or Paystack in-page, hosted redirect for Stripe Checkout / Square / PayPal / Paddle, and instant completion for free orders. Edits after a payment is prepared cancel the pending order automatically. Falls back to hosted if an embedded script is blocked.
 - **Order status** that verifies the order through the API, polls while pending, and clears the cart only when paid.
 - **Idempotent checkout** (`Idempotency-Key` + persistent client id) so retries never double-charge.
 - **Compatibility** with Grigora's existing storefront scripts: same cart storage key and shape, same client id, same `data-cart-launch` / `data-cart-count` attributes ([migration](docs/migration-from-cart-js.md)).

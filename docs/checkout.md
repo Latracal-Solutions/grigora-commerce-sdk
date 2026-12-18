@@ -9,6 +9,7 @@ The store settings (`GET /storefront/:project/settings`) carry a server-computed
 | Stripe with publishable key + webhook | `embedded` (Payment Element) |
 | Stripe with `checkout_mode: stripe_hosted` or Stripe Tax | `hosted` (Stripe Checkout page) |
 | Razorpay with key id + secret + webhook | `embedded` (overlay) |
+| Square, location ID + access token + verified webhook | `hosted` (redirect to Square) |
 | PayPal, credentials + webhook | `hosted` (redirect to PayPal) |
 | Paystack, secret key + public key + confirmed webhook | `embedded` (Paystack popup) |
 | Paystack, secret key + confirmed webhook, no public key | `hosted` (redirect to Paystack) |
@@ -18,6 +19,12 @@ The store settings (`GET /storefront/:project/settings`) carry a server-computed
 The SDK then applies the integrator's preference (`payment: "auto" | "embedded" | "hosted"`) and checks that an adapter for the provider is registered. The CDN bundle and `@grigora/commerce` ship Stripe, Razorpay, Paddle and Paystack adapters; a headless `@grigora/commerce-core` install without adapters always uses hosted.
 
 If an embedded adapter's script fails to load (blocked by an extension, CSP, network), `<g-checkout>` cancels the pending order and restarts as hosted. Nothing is lost: the pending order held stock for a moment and was released.
+
+## Square
+
+Choose Square in Website settings → Payments. Use the location ID, personal access token and webhook signature key from the same Square app and environment. Subscribe the displayed URL to `payment.created`, `payment.updated`, `refund.created` and `refund.updated`. Use the currency of the selected location.
+
+The SDK uses the built-in hosted redirect. No client keys or Square scripts are needed. The API creates a single-use link for the priced order. After the shopper returns, use the SDK order status component or poll the order. A verified completed payment matching the stored Square order ID, amount and currency confirms the purchase.
 
 ## Paystack
 
@@ -74,4 +81,4 @@ Every `/checkout/session`, `/checkout/embedded` and `/checkout/create` request c
 
 ## Testing
 
-Use the provider's test mode in Grigora settings (`checkout.testMode` is exposed and shown as a "Test mode" pill in the checkout). Stripe test cards, Razorpay and Paystack test keys and the sandbox accounts of PayPal/Paddle all flow through the same code. Paddle loads its sandbox environment when the session says `environment: "sandbox"`.
+Use the provider's test mode in Grigora settings (`checkout.testMode` is exposed and shown as a "Test mode" pill in the checkout). Stripe test cards, Razorpay and Paystack test keys and the sandbox accounts of PayPal/Paddle/Square all flow through the same code. Paddle loads its sandbox environment when the session says `environment: "sandbox"`.

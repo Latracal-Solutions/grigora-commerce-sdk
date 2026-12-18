@@ -371,6 +371,30 @@ function fill(root: Element, scope: "billing" | "shipping", values: Record<strin
 }
 
 describe("checkout", () => {
+  it("redirects to Square without an embedded adapter or client credentials", async () => {
+    const checkoutUrl = "https://square.link/u/example";
+    const store = { ...STORE, checkout: { provider: "square", mode: "hosted", embedded_supported: false, hosted_supported: true } };
+    setup(api({
+      "/storefront/p1/settings": () => ({ body: { store } }),
+      "/checkout/session": () => ({ body: {
+        checkout: { provider: "square", mode: "hosted", checkout_url: checkoutUrl, checkout_id: "square-order", order_id: "ord_s" },
+        order_id: "ord_s", total_amount: 500, currency: "USD",
+      } }),
+    }));
+    await commerce.cart.add({ productId: "a", unitAmount: 500 });
+    const checkout = document.createElement("g-checkout") as GCheckout;
+    document.body.appendChild(checkout);
+    await settle(10);
+    fill(checkout, "billing", BILLING);
+    await settle(30);
+    const button = checkout.querySelector<HTMLButtonElement>("[data-pay]")!;
+    expect(button.textContent).toContain("Continue to Square");
+    button.click();
+    await settle(10);
+    expect(navigate).toHaveBeenCalledWith(checkoutUrl);
+    expect(calls.some(c => c.path.includes("/embedded"))).toBe(false);
+  });
+
   it("validates the address, quotes shipping and redirects for a hosted store", async () => {
     setup(api({ "/storefront/p1/settings": () => ({ body: { store: { ...STORE, checkout: { ...STORE.checkout, mode: "hosted", embedded_supported: false } } } }) }));
     await commerce.cart.add({ productId: "b", unitAmount: 700 });

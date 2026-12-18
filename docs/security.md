@@ -24,7 +24,7 @@ img-src     https: data:
 style-src   'unsafe-inline'   (the SDK injects one <style>; or set data-styles="false" and ship the CSS yourself)
 ```
 
-PayPal is a hosted redirect and needs nothing in your CSP. Paddle runs Paddle.js on your page, hence the `*.paddle.com` / `*.paddle.io` entries above. The Paystack popup loads `js.paystack.co` and frames `checkout.paystack.com`. Add `https://cdn.jsdelivr.net` if you load the bundle from jsDelivr.
+Square and PayPal use hosted redirects and need no additional scripts or frames. Paddle runs Paddle.js on your page, hence the `*.paddle.com` / `*.paddle.io` entries above. The Paystack popup loads `js.paystack.co` and frames `checkout.paystack.com`. Add `https://cdn.jsdelivr.net` if you load the bundle from jsDelivr.
 
 ## Return URL allow-list
 

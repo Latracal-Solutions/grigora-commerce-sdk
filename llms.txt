@@ -1,6 +1,6 @@
 # Grigora Commerce SDK
 
-> Layered JavaScript SDK for selling from a Grigora store on any website: a headless core (cart, checkout, products, orders), drop-in UI as web components and data attributes (cart drawer, buy box, checkout, order status), payment adapters (Stripe Payment Element, Razorpay, Paystack popup, Paddle.js; PayPal via hosted redirect), React and Vue wrappers, and a single-script CDN bundle. Amounts are integer minor units; every price is verified by the Grigora API; the SDK never sees secrets.
+> Layered JavaScript SDK for selling from a Grigora store on any website: a headless core (cart, checkout, products, orders), drop-in UI as web components and data attributes (cart drawer, buy box, checkout, order status), payment adapters (Stripe Payment Element, Razorpay, Paystack popup, Paddle.js; Square and PayPal via hosted redirect), React and Vue wrappers, and a single-script CDN bundle. Amounts are integer minor units; every price is verified by the Grigora API; the SDK never sees secrets.
 
 ## Agent instructions
 
